@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="667" height="1261" viewBox="0 0 667 1261" role="img" aria-labelledby="title description">
+  <title id="title">Gateway Order Authorization · Architecture and data flow</title>
+  <desc id="description">Local API client → JWT login. JWT login → Gateway authenticates subject. Local API client → Gateway authenticates subject. Gateway authenticates subject → Orders service (Replace caller identity; attach service token). Orders service → SQLite synthetic orders (ID AND caller ownership predicates). Gateway authenticates subject → JSON and Origin boundary. JSON and Origin boundary → Version-only inert update plan. JSON and Origin boundary → Authorized settings; redacted response. JSON and Origin boundary → Workspace path and byte limits. JSON and Origin boundary → Resolve once; public-IP check; pinned HTTPS socket.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-key" class="glyph"><circle cx="15" cy="17" r="11"/><path d="m23 25 19 19m-7-7 6-6m-1 11 5-5M12 14l2-2"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+  </defs>
+  <rect x="1" y="1" width="665" height="1259" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M338.53,68.29 C332.81,78.89 326.38,90.8 320.26,102.12" class="edge-bg"/><path d="M338.53,68.29 C332.81,78.89 326.38,90.8 320.26,102.12" class="edge"/><polygon class="arrow" points="323.49,103.74 315.42,111.09 317.14,100.31"/></g>
+    <g class="gray"><path d="M312.82,183.21 C318.29,193.71 324.47,205.57 330.42,216.98" class="edge-bg"/><path d="M312.82,183.21 C318.29,193.71 324.47,205.57 330.42,216.98" class="edge"/><polygon class="arrow" points="333.61,215.29 335.17,226.09 327.21,218.62"/></g>
+    <g class="gray"><path d="M374.19,68.28 C380.69,82.29 387.25,99.03 390.5,115 396.53,144.61 396.27,153.33 390.5,182.99 388.3,194.3 384.57,206.01 380.38,216.97" class="edge-bg"/><path d="M374.19,68.28 C380.69,82.29 387.25,99.03 390.5,115 396.53,144.61 396.27,153.33 390.5,182.99 388.3,194.3 384.57,206.01 380.38,216.97" class="edge"/><polygon class="arrow" points="383.82,218.08 376.59,226.25 377.15,215.35"/></g>
+    <g class="gray"><path d="M306.67,306.37 C298.52,313.47 290.47,321.14 283.5,329 258.97,356.63 236.64,391.86 220.74,419.54" class="edge-bg"/><path d="M306.67,306.37 C298.52,313.47 290.47,321.14 283.5,329 258.97,356.63 236.64,391.86 220.74,419.54" class="edge"/><polygon class="arrow" points="224.03,421.04 215.84,428.24 217.75,417.5"/></g>
+    <g class="gray"><path d="M186.4,500.44 C177.07,531.32 163.12,577.49 152.68,612.05" class="edge-bg"/><path d="M186.4,500.44 C177.07,531.32 163.12,577.49 152.68,612.05" class="edge"/><polygon class="arrow" points="156.15,613.03 149.72,621.84 149.25,610.94"/></g>
+    <g class="gray"><path d="M413.89,306.2 C420.82,312.99 427.02,320.61 431.5,329 479.93,419.73 474.35,544.78 466.59,611.89" class="edge-bg"/><path d="M413.89,306.2 C420.82,312.99 427.02,320.61 431.5,329 479.93,419.73 474.35,544.78 466.59,611.89" class="edge"/><polygon class="arrow" points="470.21,612.01 465.36,621.79 463.06,611.12"/></g>
+    <g class="gray"><path d="M381.35,694.36 C351.6,707.07 317.28,721.72 285.75,735.18" class="edge-bg"/><path d="M381.35,694.36 C351.6,707.07 317.28,721.72 285.75,735.18" class="edge"/><polygon class="arrow" points="287.41,738.39 276.52,739.12 284.58,731.76"/></g>
+    <g class="gray"><path d="M429.49,694.39 C423.33,701.68 417.05,709.47 411.5,716.99 380.32,759.27 381.15,775.84 348.5,816.99 338.54,829.54 326.94,842.25 315.61,853.86" class="edge-bg"/><path d="M429.49,694.39 C423.33,701.68 417.05,709.47 411.5,716.99 380.32,759.27 381.15,775.84 348.5,816.99 338.54,829.54 326.94,842.25 315.61,853.86" class="edge"/><polygon class="arrow" points="318.37,856.19 308.55,860.95 313.26,851.11"/></g>
+    <g class="gray"><path d="M460.33,694.35 C460.18,749.77 453.14,862.38 403.5,940 394.25,954.46 381.56,967.26 367.97,978.23" class="edge-bg"/><path d="M460.33,694.35 C460.18,749.77 453.14,862.38 403.5,940 394.25,954.46 381.56,967.26 367.97,978.23" class="edge"/><polygon class="arrow" points="370.44,980.88 360.06,984.25 366.07,975.14"/></g>
+    <g class="gray"><path d="M471.42,694.31 C478.65,717.47 486.5,749.22 486.5,777.99 486.5,777.99 486.5,777.99 486.5,1026 486.5,1059.72 466.42,1085.4 439.05,1104.74" class="edge-bg"/><path d="M471.42,694.31 C478.65,717.47 486.5,749.22 486.5,777.99 486.5,777.99 486.5,777.99 486.5,1026 486.5,1059.72 466.42,1085.4 439.05,1104.74" class="edge"/><polygon class="arrow" points="441.25,1107.61 430.66,1110.22 437.31,1101.57"/></g>
+    <g class="ink"><rect class="node" x="252.5" y="0" width="208" height="68" rx="14"/><circle class="well" cx="283.5" cy="34" r="20"/><use xlink:href="#i-send" transform="translate(270.3,20.8) scale(.55)"/><text x="377.5" y="40" class="main">Local API client</text></g>
+    <g class="violet"><rect class="node" x="214" y="115" width="163" height="68" rx="14"/><circle class="well" cx="245" cy="149" r="20"/><use xlink:href="#i-key" transform="translate(231.8,135.8) scale(.55)"/><text x="316.5" y="155" class="main">JWT login</text></g>
+    <g class="violet"><rect class="node" x="220" y="230" width="273" height="76" rx="14"/><circle class="well" cx="251" cy="268" r="20"/><use xlink:href="#i-shield" transform="translate(237.8,254.8) scale(.55)"/><text x="377.5" y="262.5" class="main">Gateway authenticates</text><text x="377.5" y="285.5" class="main">subject</text></g>
+    <g class="blue"><rect class="node" x="96.5" y="432" width="200" height="68" rx="14"/><circle class="well" cx="127.5" cy="466" r="20"/><use xlink:href="#i-send" transform="translate(114.3,452.8) scale(.55)"/><text x="217.5" y="472" class="main">Orders service</text></g>
+    <g class="green"><rect class="node" x="0" y="625.99" width="277" height="68" rx="14"/><circle class="well" cx="31" cy="659.99" r="20"/><use xlink:href="#i-db" transform="translate(17.8,646.79) scale(.55)"/><text x="159.5" y="665.99" class="main">SQLite synthetic orders</text></g>
+    <g class="green"><rect class="node" x="304.5" y="625.99" width="310" height="68" rx="14"/><circle class="well" cx="335.5" cy="659.99" r="20"/><use xlink:href="#i-bars" transform="translate(322.3,646.79) scale(.55)"/><text x="480.5" y="665.99" class="main">JSON and Origin boundary</text></g>
+    <g class="violet"><rect class="node" x="36" y="740.99" width="299" height="76" rx="14"/><circle class="well" cx="67" cy="778.99" r="20"/><use xlink:href="#i-loop" transform="translate(53.8,765.79) scale(.55)"/><text x="206.5" y="773.49" class="main">Version-only inert update</text><text x="206.5" y="796.49" class="main">plan</text></g>
+    <g class="violet"><rect class="node" x="140.5" y="864" width="250" height="76" rx="14"/><circle class="well" cx="171.5" cy="902" r="20"/><use xlink:href="#i-shield" transform="translate(158.3,888.8) scale(.55)"/><text x="286.5" y="896.5" class="main">Authorized settings;</text><text x="286.5" y="919.5" class="main">redacted response</text></g>
+    <g class="green"><rect class="node" x="139.5" y="987" width="298" height="76" rx="14"/><circle class="well" cx="170.5" cy="1025" r="20"/><use xlink:href="#i-check" transform="translate(157.3,1011.8) scale(.55)"/><text x="309.5" y="1019.5" class="main">Workspace path and byte</text><text x="309.5" y="1042.5" class="main">limits</text></g>
+    <g class="green"><rect class="node" x="150" y="1110" width="277" height="99" rx="14"/><circle class="well" cx="181" cy="1159.5" r="20"/><use xlink:href="#i-check" transform="translate(167.8,1146.3) scale(.55)"/><text x="309.5" y="1142.5" class="main">Resolve once; public-IP</text><text x="309.5" y="1165.5" class="main">check; pinned HTTPS</text><text x="309.5" y="1188.5" class="main">socket</text></g>
+    <g class="gray"><rect class="pill" x="287.5" y="333" width="138" height="72" rx="10"/><text x="356.5" y="353.6" class="badge">Replace caller</text><text x="356.5" y="374.6" class="badge">identity; attach</text><text x="356.5" y="395.6" class="badge">service token</text></g>
+    <g class="gray"><rect class="pill" x="183.36" y="526.99" width="127" height="72" rx="10"/><text x="246.86" y="547.59" class="badge">ID AND caller</text><text x="246.86" y="568.59" class="badge">ownership</text><text x="246.86" y="589.59" class="badge">predicates</text></g>
+  </g>
+</svg>

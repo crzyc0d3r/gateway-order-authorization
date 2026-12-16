@@ -32,21 +32,9 @@ Alice's synthetic password is `alice-demo`. A token expires after ten minutes. T
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U[Local API client] --> L[JWT login]
-    L --> G[Gateway authenticates subject]
-    U --> G
-    G -->|Replace caller identity; attach service token| O[Orders service]
-    O -->|ID AND caller ownership predicates| D[(SQLite synthetic orders)]
-    G --> M[JSON and Origin boundary]
-    M --> V[Version-only inert update plan]
-    M --> S[Authorized settings; redacted response]
-    M --> F[Workspace path and byte limits]
-    M --> H[Resolve once; public-IP check; pinned HTTPS socket]
-```
+![Gateway Order Authorization · Architecture and data flow](docs/architecture.svg)
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 |---|---|
